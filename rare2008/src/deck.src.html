@@ -269,6 +269,38 @@ h2 {
 .verdict q { font-family: var(--font-serif); font-weight: 600; font-size: 1.4em; quotes: "“" "”"; }
 .verdict span { display: block; font-size: max(.66em, 11px); color: var(--chalk-dim); margin-top: .2em; }
 
+/* ── 4. 빈티지 점수표 ───────────────────── */
+.vc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3.2em; max-width: 42em; }
+@media (max-aspect-ratio: 1/1) { .vc { gap: 0 1.7em; } }
+.vc-col { display: grid; align-content: start; }
+.vc-row {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .6em;
+  padding: .2em .1em; border-top: 1px solid var(--rule);
+  font-size: .9em; line-height: 1.35;
+  transform-origin: 0 50%;
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.vc-col .vc-row:last-child { border-bottom: 1px solid var(--rule); }
+.vc-row .y { color: var(--chalk-dim); white-space: nowrap; }
+.vc-row .p { color: var(--chalk); text-align: right; white-space: nowrap; }
+.vc-row .p small { font-family: var(--font-body); font-size: .62em; color: var(--chalk-dim); margin-left: .35em; }
+.vc-row.hero .y, .vc-row.hero .p { color: var(--gold-soft); }
+.vc-row.hero .p { font-size: 1.35em; line-height: .95; }
+.vc-row.hero em { font-family: var(--font-body); font-style: normal; font-size: .6em; letter-spacing: .16em; color: var(--gold); margin-left: .6em; vertical-align: .15em; }
+.vc-row.hero::after {
+  content: ""; position: absolute; inset: -.1em -.35em; pointer-events: none;
+  border: 1px solid var(--gold); border-radius: .3em;
+  box-shadow: 0 0 1.4em var(--gold-veil), inset 0 0 1.2em var(--gold-veil);
+  opacity: 0; transition: opacity .8s ease;
+}
+.at-1 .vc-row:not(.hero) { opacity: .28; }
+.at-1 .vc-row.hero { transform: scale(1.07); }
+@media (max-aspect-ratio: 1/1) { .at-1 .vc-row.hero { transform: scale(1.04); } }
+.at-1 .vc-row.hero::after { opacity: 1; }
+.vc-note { font-family: var(--font-serif); font-size: 1.15em; max-width: 26em; }
+.vc-note b { font-family: var(--font-display); font-weight: 500; font-size: 1.45em; line-height: 1; color: var(--gold-soft); }
+
 /* ── 5·9. 타임라인 ─────────────────────── */
 .tl { position: relative; padding: 4.6em 0 4.4em; margin-inline: .6em; }
 .tl-track { position: relative; height: 1px; background: var(--rule); }
@@ -467,7 +499,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .slide.active .pic img, .slide.active .print.p1, .slide.active .print.p2, .sync.live i { animation: none; }
-  .slide, .slide.active, .step, .v, .tl-fill, .progress i { transition-duration: .01s; transition-delay: 0s; }
+  .slide, .slide.active, .step, .v, .vc-row, .vc-row::after, .tl-fill, .progress i { transition-duration: .01s; transition-delay: 0s; }
   .slide.active .in, .slide.active .ct-year, .slide.active .inf-draw, .slide.active .blend, .slide.active .glasses .liq { animation: none; }
   .slide.active .inf-run, .at-1 .win .tl-dot.today { animation: none; }
   .glasses.cheers .g-l, .glasses.cheers .g-r { animation: none; }
@@ -543,7 +575,49 @@ h2 {
       <p class="src">출처 · World of Fine Wine, 2008 v 2009 Champagne</p>
     </section>
 
-    <!-- 4 기다림 -->
+    <!-- 4 빈티지 점수표 (Wine Spectator) -->
+    <section class="slide chart">
+      <div class="body">
+        <div class="head">
+          <p class="eyebrow in" style="--i:0">VINTAGE CHART · WINE SPECTATOR</p>
+          <h2 class="in" style="--i:1">점수로 봐도 가장 높은 해</h2>
+        </div>
+        <div class="vc in" style="--i:2" role="table" aria-label="와인 스펙테이터 샴페인 빈티지 점수, 1995년부터 2019년까지">
+          <div class="vc-col">
+            <div class="vc-row"><span class="y num">2019</span><span class="p num">89–92<small>예상</small></span></div>
+            <div class="vc-row"><span class="y num">2018</span><span class="p num">93</span></div>
+            <div class="vc-row"><span class="y num">2017</span><span class="p num">83</span></div>
+            <div class="vc-row"><span class="y num">2016</span><span class="p num">92</span></div>
+            <div class="vc-row"><span class="y num">2015</span><span class="p num">94</span></div>
+            <div class="vc-row"><span class="y num">2014</span><span class="p num">93</span></div>
+            <div class="vc-row"><span class="y num">2013</span><span class="p num">94</span></div>
+            <div class="vc-row"><span class="y num">2012</span><span class="p num">95</span></div>
+            <div class="vc-row"><span class="y num">2011</span><span class="p num">79</span></div>
+            <div class="vc-row"><span class="y num">2010</span><span class="p num">88</span></div>
+            <div class="vc-row"><span class="y num">2009</span><span class="p num">93</span></div>
+            <div class="vc-row hero"><span class="y num">2008<em>RARE</em></span><span class="p num">97</span></div>
+          </div>
+          <div class="vc-col">
+            <div class="vc-row"><span class="y num">2007</span><span class="p num">89</span></div>
+            <div class="vc-row"><span class="y num">2006</span><span class="p num">93</span></div>
+            <div class="vc-row"><span class="y num">2005</span><span class="p num">90</span></div>
+            <div class="vc-row"><span class="y num">2004</span><span class="p num">92</span></div>
+            <div class="vc-row"><span class="y num">2003</span><span class="p num">88</span></div>
+            <div class="vc-row"><span class="y num">2002</span><span class="p num">94</span></div>
+            <div class="vc-row"><span class="y num">2000</span><span class="p num">89</span></div>
+            <div class="vc-row"><span class="y num">1999</span><span class="p num">89</span></div>
+            <div class="vc-row"><span class="y num">1998</span><span class="p num">91</span></div>
+            <div class="vc-row"><span class="y num">1997</span><span class="p num">87</span></div>
+            <div class="vc-row"><span class="y num">1996</span><span class="p num">96</span></div>
+            <div class="vc-row"><span class="y num">1995</span><span class="p num">94</span></div>
+          </div>
+        </div>
+        <p class="vc-note step" data-step="1">1995년부터 2019년까지, 이 점수표에서 가장 높은 점수가 2008년의 <b class="num">97</b>점이에요.</p>
+      </div>
+      <p class="src">출처 · Wine Spectator 샴페인 빈티지 차트(100점 만점) · 2019는 출시 전 예상 범위</p>
+    </section>
+
+    <!-- 5 기다림 -->
     <section class="slide">
       <figure class="pic back" role="img" aria-label="샴페인 병이 누워 있는 석회 동굴 셀러"><img src="img/cellar.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -568,7 +642,7 @@ h2 {
       <p class="src">출처 · Rare Champagne 출시 보도자료(2021), The Finest Bubble(2026)</p>
     </section>
 
-    <!-- 5 빈티지 산책 (별명 → 바로 다음 장이 무한) -->
+    <!-- 6 빈티지 산책 (별명 → 바로 다음 장이 무한) -->
     <section class="slide">
       <div class="body">
         <div class="head">
@@ -581,7 +655,7 @@ h2 {
       <p class="src">출처 · 별명은 Rare Champagne 테이스팅 클래스 자료, 2015는 James Suckling(2025)</p>
     </section>
 
-    <!-- 6 무한 -->
+    <!-- 7 무한 -->
     <section class="slide infinite" data-bubbles="1.5">
       <div class="body">
         <svg class="inf inf-main" viewBox="-106 -42 212 84" role="img" aria-label="무한 기호">
@@ -595,7 +669,7 @@ h2 {
       <p class="src" style="text-align:center">출처 · Rare Champagne 출시 보도자료(2021), Envie de Champ</p>
     </section>
 
-    <!-- 7 병에 담긴 이야기 -->
+    <!-- 8 병에 담긴 이야기 -->
     <section class="slide">
       <figure class="pic back dim" role="img" aria-label="새벽 안개 낀 프랑스 정원의 작은 신전"><img src="img/garden.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -624,7 +698,7 @@ h2 {
       <p class="src">출처 · James Suckling(2025), Envie de Champ</p>
     </section>
 
-    <!-- 8 한 잔 안에 -->
+    <!-- 9 한 잔 안에 -->
     <section class="slide has-side" data-w="0.61">
       <figure class="pic side" role="img" aria-label="기포가 오르는 샴페인 잔과 분필 조각, 레몬 껍질"><img src="img/glass.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -651,7 +725,7 @@ h2 {
       <p class="src">출처 · James Suckling(2025), Rare Millésime 2008 테크 시트, The Finest Bubble(2026)</p>
     </section>
 
-    <!-- 9 성적표 -->
+    <!-- 10 성적표 -->
     <section class="slide">
       <div class="body">
         <div class="head">
@@ -680,7 +754,7 @@ h2 {
       <p class="src">출처 · The Finest Bubble, Rare 1976–2015 전 빈티지 시음(2026년 4월)</p>
     </section>
 
-    <!-- 10 사인 -->
+    <!-- 11 사인 -->
     <section class="slide">
       <div class="body">
         <div class="cols">
@@ -705,7 +779,7 @@ h2 {
       <p class="src">사진 · Rare Champagne 테이스팅 클래스에서 직접 찍은 사진</p>
     </section>
 
-    <!-- 11 마시는 법 -->
+    <!-- 12 마시는 법 -->
     <section class="slide has-side" data-w="0.57">
       <figure class="pic side" role="img" aria-label="얼음 통에 담긴 샴페인 병과 볼이 넓은 잔"><img src="img/bucket.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -722,7 +796,7 @@ h2 {
       <p class="src">출처 · Rare Millésime 2008 테크 시트, The Finest Bubble(2026)</p>
     </section>
 
-    <!-- 12 닮은 점 -->
+    <!-- 13 닮은 점 -->
     <section class="slide has-side" data-w="0.62">
       <figure class="pic side wide" role="img" aria-label="촛불이 켜진 생일 케이크와 샴페인 잔"><img src="img/table-side.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -735,7 +809,7 @@ h2 {
       </div>
     </section>
 
-    <!-- 13 건배 -->
+    <!-- 14 건배 -->
     <section class="slide toast" id="toast" data-bubbles="2.6">
       <div class="body">
         <svg class="glasses" id="glasses" viewBox="0 0 300 200" aria-hidden="true">
@@ -763,7 +837,7 @@ h2 {
   <footer class="bar">
     <button class="nav" id="prev" type="button" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
     <div class="progress" aria-hidden="true"><i id="fill"></i></div>
-    <span class="counter" id="counter" aria-live="polite">01 / 13</span>
+    <span class="counter" id="counter" aria-live="polite">01 / 14</span>
     <button class="sync" id="sync" type="button" aria-pressed="true" aria-label="다른 기기와 연동" hidden><i></i><span class="l" id="sync-txt">연동 대기</span><span class="s" id="sync-short" aria-hidden="true">대기</span></button>
     <button class="nav qr" id="qr" type="button" aria-label="QR 코드 보기" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"></path></svg></button>
     <button class="nav" id="full" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
