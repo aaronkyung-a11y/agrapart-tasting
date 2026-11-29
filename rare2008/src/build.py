@@ -10,7 +10,7 @@ def inl(m):
     global n; n += 1
     return 'src="data:image/jpeg;base64,' + base64.b64encode(open('img/' + m.group(1), 'rb').read()).decode() + '"'
 s = re.sub(r'src="img/([^"]+)"', inl, s)
-assert n == 8 and 'src="img/' not in s, n
+assert n == 7 and 'src="img/' not in s, n   # v1.7: 정원 사진(마리 앙투아네트 장) 뺌
 if not os.path.exists('relay_topic.txt'): open('relay_topic.txt', 'w').write('yj-rare08-' + secrets.token_hex(8))
 topic = open('relay_topic.txt').read().strip()
 assert s.count("'__RELAY_TOPIC__'") == 1

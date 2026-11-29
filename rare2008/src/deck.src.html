@@ -367,11 +367,6 @@ h2 {
 .sym { font-family: var(--font-body); font-style: normal; font-weight: 300; }
 
 /* ── 9. 성적표 ─────────────────────────── */
-.scores { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: min(4em, 9vw); }
-.score { display: grid; gap: .1em; }
-.score .big { font-size: min(5.6em, 19vw); line-height: 1; color: var(--gold); white-space: nowrap; }
-.score .big small { font-family: var(--font-body); font-weight: 300; font-size: .3em; color: var(--chalk-dim); margin-left: .2em; }
-.score .lab { font-size: max(.72em, 11px); color: var(--chalk-dim); }
 .win { position: relative; padding: 3.5em 0 3.3em; max-width: 44em; margin-inline: .6em; }
 .win .tl-lab b { font-family: var(--font-serif); font-weight: 600; font-size: 1.4em; }   /* Bodoni의 4는 가로획이 너무 가늘어 2040이 2010처럼 보인다 */
 /* 2021 출시 → 2026 성숙기 시작(26.3%) → 오늘(30.9%) → 2040+ */
@@ -542,7 +537,6 @@ h2 {
             <div class="lines">
               <p class="step" data-step="1">1976년, 유난히 더웠던 해에 첫 빈티지가 나왔어요.</p>
               <p class="step" data-step="2">그 뒤로 포도가 특별히 좋았던 해에만 만들었어요.</p>
-              <p class="step" data-step="3">로제는 더 드물어요. 지금까지 네 번뿐이에요.</p>
             </div>
           </div>
           <div class="figure in" style="--i:2">
@@ -669,36 +663,7 @@ h2 {
       <p class="src" style="text-align:center">출처 · Rare Champagne 출시 보도자료(2021), Envie de Champ</p>
     </section>
 
-    <!-- 8 병에 담긴 이야기 -->
-    <section class="slide">
-      <figure class="pic back dim" role="img" aria-label="새벽 안개 낀 프랑스 정원의 작은 신전"><img src="img/garden.jpg" alt="" decoding="async"></figure>
-      <div class="body">
-        <div class="head">
-          <p class="eyebrow in" style="--i:0">병에 담긴 이야기</p>
-          <h2 class="in" style="--i:1">왕비와 보석상들의 샴페인</h2>
-        </div>
-        <div class="tri">
-          <div class="in" style="--i:2">
-            <span class="lab num">1785</span>
-            <h3>마리 앙투아네트</h3>
-            <p>창업자 플로렌스-루이 하이직이 왕비에게 샴페인을 바쳤다는 전설이 있어요. 둥근 병 모양은 그 일을 기려요.</p>
-          </div>
-          <div class="step" data-step="1">
-            <span class="lab kr">티아라</span>
-            <h3>떼어 낼 수 있는 금장식</h3>
-            <p>병을 감싼 금빛 장식은 보석상 아르튀스 베르트랑의 작품이에요.</p>
-          </div>
-          <div class="step" data-step="2">
-            <span class="lab num">1985</span>
-            <h3>파베르제와 반 클리프 아펠</h3>
-            <p>파베르제가 병을 장식한 적이 있고, 1985년엔 반 클리프 아펠이 금·다이아몬드·청금석으로 만들었어요.</p>
-          </div>
-        </div>
-      </div>
-      <p class="src">출처 · James Suckling(2025), Envie de Champ</p>
-    </section>
-
-    <!-- 9 한 잔 안에 -->
+    <!-- 8 한 잔 안에 -->
     <section class="slide has-side" data-w="0.61">
       <figure class="pic side" role="img" aria-label="기포가 오르는 샴페인 잔과 분필 조각, 레몬 껍질"><img src="img/glass.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -725,16 +690,12 @@ h2 {
       <p class="src">출처 · James Suckling(2025), Rare Millésime 2008 테크 시트, The Finest Bubble(2026)</p>
     </section>
 
-    <!-- 10 성적표 -->
+    <!-- 9 성적표 -->
     <section class="slide">
       <div class="body">
         <div class="head">
           <p class="eyebrow in" style="--i:0">성적표</p>
           <h2 class="in" style="--i:1">이제 막 가장 좋은 때에 들어섰어요</h2>
-        </div>
-        <div class="scores in" style="--i:2">
-          <div class="score"><span class="big num">18.5<small>/20</small></span><span class="lab">일반 병</span></div>
-          <div class="score"><span class="big num">19<small>/20</small></span><span class="lab">매그넘 · 출품작 중 4위</span></div>
         </div>
         <div class="win step" data-step="1">
           <div class="tl-pos today"><b>오늘</b></div>
@@ -754,7 +715,7 @@ h2 {
       <p class="src">출처 · The Finest Bubble, Rare 1976–2015 전 빈티지 시음(2026년 4월)</p>
     </section>
 
-    <!-- 11 사인 -->
+    <!-- 10 사인 -->
     <section class="slide">
       <div class="body">
         <div class="cols">
@@ -779,7 +740,7 @@ h2 {
       <p class="src">사진 · Rare Champagne 테이스팅 클래스에서 직접 찍은 사진</p>
     </section>
 
-    <!-- 12 마시는 법 -->
+    <!-- 11 마시는 법 -->
     <section class="slide has-side" data-w="0.57">
       <figure class="pic side" role="img" aria-label="얼음 통에 담긴 샴페인 병과 볼이 넓은 잔"><img src="img/bucket.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -796,7 +757,7 @@ h2 {
       <p class="src">출처 · Rare Millésime 2008 테크 시트, The Finest Bubble(2026)</p>
     </section>
 
-    <!-- 13 닮은 점 -->
+    <!-- 12 닮은 점 -->
     <section class="slide has-side" data-w="0.62">
       <figure class="pic side wide" role="img" aria-label="촛불이 켜진 생일 케이크와 샴페인 잔"><img src="img/table-side.jpg" alt="" decoding="async"></figure>
       <div class="body">
@@ -809,7 +770,7 @@ h2 {
       </div>
     </section>
 
-    <!-- 14 건배 -->
+    <!-- 13 건배 -->
     <section class="slide toast" id="toast" data-bubbles="2.6">
       <div class="body">
         <svg class="glasses" id="glasses" viewBox="0 0 300 200" aria-hidden="true">
@@ -837,7 +798,7 @@ h2 {
   <footer class="bar">
     <button class="nav" id="prev" type="button" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
     <div class="progress" aria-hidden="true"><i id="fill"></i></div>
-    <span class="counter" id="counter" aria-live="polite">01 / 14</span>
+    <span class="counter" id="counter" aria-live="polite">01 / 13</span>
     <button class="sync" id="sync" type="button" aria-pressed="true" aria-label="다른 기기와 연동" hidden><i></i><span class="l" id="sync-txt">연동 대기</span><span class="s" id="sync-short" aria-hidden="true">대기</span></button>
     <button class="nav qr" id="qr" type="button" aria-label="QR 코드 보기" hidden><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"></path></svg></button>
     <button class="nav" id="full" type="button" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
